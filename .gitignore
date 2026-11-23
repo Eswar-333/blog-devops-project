@@ -1,0 +1,19 @@
+# Secrets - NEVER commit these
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Local database / editor
+*.db
+instance/
+.vscode/
+.idea/
+.DS_Store
+
+# SSH keys
+*.pem

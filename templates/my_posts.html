@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}My posts{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>My posts</h1>
+  <a class="btn" href="{{ url_for('main.create_post') }}">New post</a>
+</div>
+{% if posts %}
+  <ul class="row-list">
+    {% for post in posts %}
+    <li>
+      <div>
+        <a href="{{ url_for('main.post_detail', post_id=post.id) }}"><strong>{{ post.title }}</strong></a>
+        <p class="meta">{{ post.category }}, {{ post.created_at.strftime('%d %b %Y') }}</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-outline btn-small" href="{{ url_for('main.edit_post', post_id=post.id) }}">Edit</a>
+        <form method="post" action="{{ url_for('main.delete_post', post_id=post.id) }}" class="inline" data-confirm="Delete this post and its comments?">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button type="submit" class="btn btn-danger btn-small">Delete</button>
+        </form>
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <div class="empty"><p>You have not written anything yet.</p><a class="btn" href="{{ url_for('main.create_post') }}">Write your first post</a></div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}New post{% endblock %}
+{% block content %}
+<section class="form-card wide">
+  <h1>New post</h1>
+  <form method="post" novalidate>
+    {% include "_post_form.html" %}
+    <button type="submit" class="btn">Publish</button>
+  </form>
+</section>
+{% endblock %}

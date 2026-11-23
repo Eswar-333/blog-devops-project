@@ -1,0 +1,9 @@
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label for="title">Title</label>
+<input id="title" name="title" value="{{ title or '' }}" required minlength="3" maxlength="200">
+<label for="category">Category</label>
+<select id="category" name="category">
+  {% for c in categories %}<option value="{{ c }}" {% if c == category %}selected{% endif %}>{{ c }}</option>{% endfor %}
+</select>
+<label for="content">Content</label>
+<textarea id="content" name="content" rows="14" required minlength="10">{{ content or '' }}</textarea>

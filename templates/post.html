@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }}{% endblock %}
+{% block content %}
+<article class="post">
+  <span class="tag">{{ post.category }}</span>
+  <h1>{{ post.title }}</h1>
+  <p class="meta">By {{ post.author.username }} on {{ post.created_at.strftime('%d %b %Y') }}
+    {% if post.updated_at and post.updated_at.replace(microsecond=0) != post.created_at.replace(microsecond=0) %}(edited {{ post.updated_at.strftime('%d %b %Y') }}){% endif %}</p>
+  <div class="post-body">{{ post.content }}</div>
+
+  {% if current_user and current_user.id == post.author_id %}
+  <div class="actions">
+    <a class="btn btn-outline" href="{{ url_for('main.edit_post', post_id=post.id) }}">Edit</a>
+    <form method="post" action="{{ url_for('main.delete_post', post_id=post.id) }}" class="inline" data-confirm="Delete this post and its comments?">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button type="submit" class="btn btn-danger">Delete</button>
+    </form>
+  </div>
+  {% endif %}
+</article>
+
+<section id="comments" class="comments">
+  <h2>Comments ({{ post.comments|length }})</h2>
+  {% for comment in post.comments %}
+    <div class="comment">
+      <p class="meta">{{ comment.author.username }} on {{ comment.created_at.strftime('%d %b %Y, %H:%M') }}</p>
+      <p>{{ comment.content }}</p>
+      {% if current_user and current_user.id == comment.author_id %}
+      <form method="post" action="{{ url_for('main.delete_comment', comment_id=comment.id) }}" class="inline" data-confirm="Delete this comment?">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit" class="link-button danger">Delete comment</button>
+      </form>
+      {% endif %}
+    </div>
+  {% else %}
+    <p class="muted">No comments yet.</p>
+  {% endfor %}
+
+  {% if current_user %}
+  <form method="post" action="{{ url_for('main.add_comment', post_id=post.id) }}" class="comment-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label for="content">Add a comment</label>
+    <textarea id="content" name="content" rows="4" required maxlength="1000"></textarea>
+    <button type="submit" class="btn">Post comment</button>
+  </form>
+  {% else %}
+    <p><a href="{{ url_for('auth.login', next=request.path) }}">Log in</a> to join the discussion.</p>
+  {% endif %}
+</section>
+{% endblock %}

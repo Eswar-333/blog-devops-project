@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Edit post{% endblock %}
+{% block content %}
+<section class="form-card wide">
+  <h1>Edit post</h1>
+  <form method="post" novalidate>
+    {% include "_post_form.html" %}
+    <div class="actions">
+      <button type="submit" class="btn">Save changes</button>
+      <a class="btn btn-outline" href="{{ url_for('main.post_detail', post_id=post.id) }}">Cancel</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

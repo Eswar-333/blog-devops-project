@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Latest posts{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>Write it down. Share what you learned.</h1>
+  <form method="get" action="{{ url_for('main.index') }}" class="search" role="search">
+    <input type="search" name="q" value="{{ q }}" placeholder="Search titles, content or categories" aria-label="Search posts">
+    <button type="submit" class="btn">Search</button>
+  </form>
+</section>
+
+{% if q %}<p class="muted">{{ pagination.total }} result(s) for "{{ q }}". <a href="{{ url_for('main.index') }}">Clear search</a></p>{% endif %}
+
+{% if posts %}
+  <div class="post-list">
+    {% for post in posts %}
+      <article class="post-card">
+        <span class="tag">{{ post.category }}</span>
+        <h2><a href="{{ url_for('main.post_detail', post_id=post.id) }}">{{ post.title }}</a></h2>
+        <p class="meta">By {{ post.author.username }} on {{ post.created_at.strftime('%d %b %Y') }}</p>
+        <p>{{ post.content|truncate(160) }}</p>
+        <a class="btn btn-outline" href="{{ url_for('main.post_detail', post_id=post.id) }}">Read more</a>
+      </article>
+    {% endfor %}
+  </div>
+
+  {% if pagination.pages > 1 %}
+  <nav class="pager" aria-label="Pages">
+    {% if pagination.has_prev %}<a class="btn btn-outline" href="{{ url_for('main.index', page=pagination.prev_num, q=q) }}">Newer</a>{% endif %}
+    <span class="muted">Page {{ pagination.page }} of {{ pagination.pages }}</span>
+    {% if pagination.has_next %}<a class="btn btn-outline" href="{{ url_for('main.index', page=pagination.next_num, q=q) }}">Older</a>{% endif %}
+  </nav>
+  {% endif %}
+{% else %}
+  <div class="empty">
+    <p>{% if q %}No posts match your search.{% else %}No posts yet.{% endif %}</p>
+    {% if current_user %}<a class="btn" href="{{ url_for('main.create_post') }}">Write the first post</a>{% endif %}
+  </div>
+{% endif %}
+{% endblock %}
