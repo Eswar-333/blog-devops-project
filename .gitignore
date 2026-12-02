@@ -17,3 +17,10 @@ instance/
 
 # SSH keys
 *.pem
+
+# Terraform
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
